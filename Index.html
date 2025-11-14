@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Schurr High School | PVP Pathway</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project-based Visual Programming (PVP) Pathway at Schurr High School – game art, programming, narrative, and production." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- Techy fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05060a;
+      --bg-alt: #090b12;
+      --accent: #f6d878;
+      --accent-soft: rgba(246, 216, 120, 0.08);
+      --text-main: #f5f7ff;
+      --text-muted: #9ca3c0;
+      --border-subtle: #1a1d27;
+      --card-bg: #0d1018;
+      --link: #f6d878;
+      --danger: #ff5577;
+      --green: #1ef0a0;
+
+      --max-width: 1120px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 28px 80px rgba(0, 0, 0, 0.7);
+      --transition-fast: 180ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #121726 0, var(--bg) 55%, #020308 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+      background: radial-gradient(circle at top left, #151b30 0, transparent 55%),
+                  radial-gradient(circle at top right, #101625 0, transparent 55%),
+                  var(--bg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 1200px;
+      background: linear-gradient(to bottom, #090b13 0, #040509 100%);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    /* Top bar / nav */
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom,
+        rgba(5, 6, 12, 0.95),
+        rgba(5, 6, 12, 0.88)
+      );
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-lockup img {
+      width: 42px;
+      height: 42px;
+    }
+
+    .logo-text-top {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .logo-text-main {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .logo-text-main span {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(246, 216, 120, 0.5);
+      background: radial-gradient(circle at top, rgba(246, 216, 120, 0.14), transparent 65%);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--accent);
+    }
+
+    .nav-cta span {
+      font-size: 0.7rem;
+    }
+
+    .nav-cta .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(30, 240, 160, 0.7);
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #050712;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-family: "IBM Plex Mono", ui-monospace;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: relative;
+      height: min(54vh, 540px);
+      min-height: 340px;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.76)),
+        url("images/pvp-hero-cityscape-ai.jpg") center/cover no-repeat;
+      /* ↑ Replace with your AI-generated cinematic banner */
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 0, rgba(0, 0, 0, 0.6) 70%, #020309 100%);
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-overlay-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.4;
+      background-image: linear-gradient(#151827 1px, transparent 1px),
+                        linear-gradient(90deg, #151827 1px, transparent 1px);
+      background-size: 32px 32px;
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 48px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.26em;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+    }
+
+    .hero-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw, 2.7rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      line-height: 1.2;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      max-width: 360px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      margin-top: 12px;
+      font-size: 0.7rem;
+      font-family: "IBM Plex Mono", ui-monospace;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .hero-meta span {
+      padding-right: 18px;
+      position: relative;
+    }
+
+    .hero-meta span::after {
+      content: "·";
+      position: absolute;
+      right: 4px;
+      color: #444a61;
+    }
+
+    .hero-meta span:last-child::after {
+      display: none;
+    }
+
+    /* Generic Section */
+
+    .section {
+      padding: 52px 32px 40px;
+      border-top: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top, rgba(70, 138, 90, 0.1), transparent 60%);
+      position: relative;
+    }
+
+    .section:nth-of-type(even) {
+      background: radial-gradient(circle at top, rgba(34, 197, 233, 0.05), transparent 60%);
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr);
+      gap: 44px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      font-family: "IBM Plex Mono", ui-monospace;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-kicker {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 400px;
+      line-height: 1.7;
+      font-family: "IBM Plex Mono", ui-monospace;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      font-size: 0.86rem;
+    }
+
+    .section-grid-item {
+      padding: 16px 16px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.02), transparent 60%), var(--card-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-grid-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(246, 216, 120, 0.1), transparent 30%);
+      mix-blend-mode: soft-light;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .section-grid-item:hover::before {
+      opacity: 1;
+    }
+
+    .section-grid-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-family: "IBM Plex Mono", ui-monospace;
+    }
+
+    .section-grid-title {
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .section-grid-body {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.83rem;
+    }
+
+    .section-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background:
+        radial-gradient(circle at top, rgba(246, 216, 120, 0.12), transparent 60%),
+        url("images/pvp-lab-ai.jpg") center/cover no-repeat;
+      /* ↑ Replace with your AI-generated close-up / lab-style image */
+      min-height: 260px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .section-image::after {
+      content: "Gameplay prototyping · Unity · Figma · C#";
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(245, 247, 255, 0.86);
+      font-family: "IBM Plex Mono", ui-monospace;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* “Independent & Dedicated” → Student experience section */
+
+    .section-alt {
+      background: radial-gradient(circle at top, rgba(67, 56, 202, 0.3), transparent 60%);
+    }
+
+    .section-alt .section-inner {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.1fr);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+
+    .pill {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 5px 10px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .section-alt-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background:
+        radial-gradient(circle at top, rgba(30, 240, 160, 0.12), transparent 60%),
+        url("images/pvp-students-ai.jpg") center/cover no-repeat;
+      /* ↑ Replace with AI-generated “students testing game” image */
+      min-height: 260px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-alt-image::after {
+      content: "Playable builds every term";
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: "IBM Plex Mono", ui-monospace;
+      background: rgba(3, 7, 18, 0.85);
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--accent);
+    }
+
+    /* Projects / Clients section */
+
+    .section-projects {
+      background: radial-gradient(circle at top, rgba(8, 47, 73, 0.6), transparent 65%);
+    }
+
+    .project-list {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+    }
+
+    .project-pill {
+      padding: 7px 8px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-pill span {
+      white-space: nowrap;
+    }
+
+    .project-pill small {
+      font-size: 0.65rem;
+      color: rgba(148, 163, 184, 0.9);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .section-projects-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background:
+        radial-gradient(circle at center, rgba(37, 99, 235, 0.18), transparent 65%),
+        url("images/pvp-urban-level-ai.jpg") center/cover no-repeat;
+      /* ↑ Replace with AI-generated “sci-fi street level” image */
+      min-height: 260px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-projects-image::before {
+      content: "Unity · C# · Blender · Figma · Adobe CC";
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: rgba(3, 7, 18, 0.86);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+      font-family: "IBM Plex Mono", ui-monospace;
+    }
+
+    /* Contact / Footer */
+
+    .section-contact {
+      border-top: 1px solid var(--border-subtle);
+      padding: 0;
+    }
+
+    .contact-banner {
+      background:
+        radial-gradient(circle at center, rgba(22, 163, 74, 0.25), transparent 70%),
+        url("images/pvp-hero-characters-ai.jpg") center/cover no-repeat;
+      /* ↑ Replace with AI-generated “hero characters” group shot */
+      min-height: 260px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+
+    .contact-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #020309 0, transparent 65%);
+    }
+
+    .contact-bottom {
+      padding: 36px 32px 24px;
+      background: #020309;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .contact-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .contact-heading {
+      font-size: 1.2rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .contact-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .contact-form-card {
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top, rgba(246, 216, 120, 0.12), transparent 60%), #050712;
+      padding: 18px 18px 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    .contact-form-header {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-form-header span:last-child {
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.8);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #020308;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-family: inherit;
+      outline: none;
+      transition: border var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(246, 216, 120, 0.7);
+      box-shadow: 0 0 0 1px rgba(246, 216, 120, 0.4);
+      background: #050714;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .contact-submit-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-family: "IBM Plex Mono", ui-monospace;
+      background: linear-gradient(135deg, var(--accent), #fbbf24);
+      color: #020617;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+      filter: brightness(1.02);
+    }
+
+    .btn-primary span {
+      font-size: 0.7rem;
+    }
+
+    .btn-primary svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .contact-hint {
+      font-size: 0.72rem;
+      font-family: "IBM Plex Mono", ui-monospace;
+      color: var(--text-muted);
+    }
+
+    .contact-details {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .contact-details a {
+      color: var(--accent);
+    }
+
+    .footer {
+      max-width: var(--max-width);
+      margin: 20px auto 0;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(55, 65, 81, 0.7);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: "IBM Plex Mono", ui-monospace;
+    }
+
+    .footer span strong {
+      color: var(--accent);
+    }
+
+    .back-to-top {
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      cursor: pointer;
+    }
+
+    /* Scroll reveal */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 380ms ease-out, transform 380ms ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 880px) {
+      .section-inner,
+      .section-alt .section-inner,
+      .contact-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-image,
+      .section-alt-image,
+      .section-projects-image {
+        order: -1;
+      }
+
+      .hero-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-banner {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-bar {
+        padding-inline: 18px;
+      }
+
+      .hero-inner,
+      .section,
+      .contact-bottom {
+        padding-inline: 20px;
+      }
+
+      .nav-links {
+        position: absolute;
+        right: 16px;
+        top: 56px;
+        flex-direction: column;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(3, 7, 18, 0.96);
+        border: 1px solid var(--border-subtle);
+        transform: translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease-out, transform 160ms ease-out;
+      }
+
+      .nav-links.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-actions {
+        gap: 16px;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .section-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .project-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .page-shell {
+        padding: 16px 8px 40px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .project-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <div class="frame">
+      <!-- Top navigation -->
+      <header class="top-bar">
+        <div class="logo-lockup">
+          <img src="logo.png" alt="Schurr High School PVP Pathway logo" />
+          <div>
+            <div class="logo-text-top">Schurr High School</div>
+            <div class="logo-text-main">
+              Project-Based <span>Visual Programming</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#curriculum">Curriculum</a>
+            <a href="#projects">Student Work</a>
+            <a href="#contact">Connect</a>
+          </nav>
+
+          <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+
+          <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            <span>Interest Form</span>
+            <span class="dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-media">
+          <div class="hero-overlay-grid"></div>
+          <div class="hero-inner reveal">
+            <div class="hero-tagline">Imagination · Systems · Story</div>
+            <div class="hero-title-row">
+              <h1 class="hero-title">
+                Game <span>Art</span> &amp; <span>Code</span>
+              </h1>
+              <p class="hero-sub">
+                The PVP Pathway is Schurr High School’s four-year program in game design and interactive media.
+                Students learn to build worlds, design characters, and code gameplay using professional tools like
+                Unity, Figma, and Adobe Creative Cloud.
+              </p>
+            </div>
+            <div class="hero-meta">
+              <span>PVP Pathway · EST 2025</span>
+              <span>Unity · C# · Visual Design · Narrative</span>
+              <span>Grades 9-12 · A-G Aligned</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integrated Visual Development / About -->
+      <section id="about" class="section">
+        <div class="section-inner reveal">
+          <div>
+            <div class="section-label">// Integrated Game Development</div>
+            <h2 class="section-title">From first idea to playable prototype</h2>
+            <p class="section-kicker">
+              Students move through the entire game pipeline: brainstorming mechanics, concept art, block-outs,
+              programming, testing, and iteration. Every year ends with a playable project they can show off in
+              portfolios and college applications.
+            </p>
+
+            <div class="section-grid">
+              <div class="section-grid-item">
+                <div class="section-grid-label">Phase 01</div>
+                <div class="section-grid-title">Concept Design</div>
+                <div class="section-grid-body">
+                  Students break down their favorite games and study how mechanics, art style, and story work together.
+                  They sketch level ideas, map out game loops, and pitch concepts to their peers for feedback.
+                </div>
+              </div>
+
+              <div class="section-grid-item">
+                <div class="section-grid-label">Phase 02</div>
+                <div class="section-grid-title">Visual Development</div>
+                <div class="section-grid-body">
+                  Using Photoshop, Illustrator, and Figma, students design characters, user interfaces, icons, and
+                  environments that match their chosen mood and genre—sci-fi, fantasy, puzzle, or anything in between.
+                </div>
+              </div>
+
+              <div class="section-grid-item">
+                <div class="section-grid-label">Phase 03</div>
+                <div class="section-grid-title">Programming in Unity</div>
+                <div class="section-grid-body">
+                  Learners translate their ideas into C# scripts inside Unity, building player controllers, enemy
+                  behavior, scoring systems, and menus while practicing clean, beginner-friendly coding habits.
+                </div>
+              </div>
+
+              <div class="section-grid-item">
+                <div class="section-grid-label">Phase 04</div>
+                <div class="section-grid-title">Playtesting &amp; Polish</div>
+                <div class="section-grid-body">
+                  Teams run playtests with classmates, document bugs, and prioritize fixes. They fine-tune pacing,
+                  update art, and add sound to transform rough prototypes into games that feel satisfying to play.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-image" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Student-centered & industry-inspired / Curriculum -->
+      <section id="curriculum" class="section section-alt">
+        <div class="section-inner reveal">
+          <div>
+            <div class="section-label">// Student-Centered & Industry-Inspired</div>
+            <h2 class="section-title">A four-year pathway built for makers</h2>
+            <p class="section-kicker">
+              Each year adds a new layer of challenge—from foundations of game literacy and basic Unity scenes to
+              fully scoped capstone projects and portfolios.
+            </p>
+
+            <div class="pill-row">
+              <span class="pill">Year 1 – Foundations of Game Design</span>
+              <span class="pill">Year 2 – Game Systems &amp; Mechanics</span>
+              <span class="pill">Year 3 – Worldbuilding &amp; Narrative</span>
+              <span class="pill">Year 4 – Capstone &amp; Portfolio</span>
+            </div>
+
+            <div class="section-grid">
+              <div class="section-grid-item">
+                <div class="section-grid-label">Onboarding</div>
+                <div class="section-grid-title">No experience needed</div>
+                <div class="section-grid-body">
+                  Students don’t need prior coding or art skills to join. We start with simple prototypes, visual
+                  exercises, and playful challenges so beginners can build confidence while more advanced students
+                  push their skills further.
+                </div>
+              </div>
+
+              <div class="section-grid-item">
+                <div class="section-grid-label">Assessment</div>
+                <div class="section-grid-title">Project-based grading</div>
+                <div class="section-grid-body">
+                  Grades focus on process: planning, iteration, collaboration, and reflection. Rubrics highlight both
+                  technical growth and creativity rather than just test scores.
+                </div>
+              </div>
+
+              <div class="section-grid-item">
+                <div class="section-grid-label">Skills</div>
+                <div class="section-grid-title">College &amp; career ready</div>
+                <div class="section-grid-body">
+                  Students leave with portfolios, prototypes, and experience using tools recognized in game, tech,
+                  and design programs across colleges and studios.
+                </div>
+              </div>
+
+              <div class="section-grid-item">
+                <div class="section-grid-label">Culture</div>
+                <div class="section-grid-title">Team-first mindset</div>
+                <div class="section-grid-body">
+                  Games are collaborative by nature. The pathway emphasizes communication, shared documentation,
+                  and kind, constructive critique—skills that transfer to any creative field.
+                </div>
+              </div>
+            </div>
+
+            <p class="section-note">
+              The PVP Pathway aligns with California CTE standards in Arts, Media &amp; Entertainment and Information
+              &amp; Communication Technologies, preparing students for both college programs and entry-level creative
+              tech roles.
+            </p>
+          </div>
+
+          <div class="section-alt-image" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Projects / Tools -->
+      <section id="projects" class="section section-projects">
+        <div class="section-inner reveal">
+          <div>
+            <div class="section-label">// Student Projects &amp; Tools</div>
+            <h2 class="section-title">Levels, prototypes, and interactive stories</h2>
+            <p class="section-kicker">
+              By the time they finish the pathway, students have shipped multiple small games, experimented with
+              different genres, and can talk through their design decisions like working developers.
+            </p>
+
+            <div class="project-list">
+              <div class="project-pill">
+                <span>Unity Micro-Platformer</span>
+                <small>Movement · physics · collectibles</small>
+              </div>
+              <div class="project-pill">
+                <span>Top-Down Adventure</span>
+                <small>Quests · dialogue · inventory</small>
+              </div>
+              <div class="project-pill">
+                <span>Puzzle Prototype</span>
+                <small>Systems thinking · level design</small>
+              </div>
+              <div class="project-pill">
+                <span>UI / UX Mockups</span>
+                <small>Figma · menus · HUD design</small>
+              </div>
+              <div class="project-pill">
+                <span>Character Sheets</span>
+                <small>Silhouettes · color studies</small>
+              </div>
+              <div class="project-pill">
+                <span>Capstone Game</span>
+                <small>Team-built, fully scoped project</small>
+              </div>
+              <div class="project-pill">
+                <span>Sound &amp; Music Pass</span>
+                <small>Atmosphere · feedback · mood</small>
+              </div>
+              <div class="project-pill">
+                <span>Documentation Site</span>
+                <small>Design docs · changelogs</small>
+              </div>
+              <div class="project-pill">
+                <span>Portfolio Showcase</span>
+                <small>Playable demos · screenshots</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-projects-image" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Contact / Interest form -->
+      <section id="contact" class="section-contact">
+        <div class="contact-banner" aria-hidden="true"></div>
+
+        <div class="contact-bottom">
+          <div class="contact-inner reveal">
+            <div>
+              <div class="section-label">// We provide the support you need</div>
+              <h2 class="contact-heading">Let’s build something playable</h2>
+              <p class="contact-sub">
+                Whether you’re a student curious about joining the PVP Pathway, a parent with questions,
+                or a community partner interested in collaborating, we’d love to hear from you.
+              </p>
+
+              <div class="contact-details">
+                <div><strong>Program:</strong> Project-Based Visual Programming (PVP)</div>
+                <div><strong>School:</strong> Schurr High School · Montebello, CA</div>
+                <div><strong>Email:</strong> <a href="mailto:info@pvp-schurr.example">info@pvp-schurr.example</a></div>
+                <div><strong>Campus website:</strong> <a href="https://www.montebello.k12.ca.us/" target="_blank" rel="noopener noreferrer">District &amp; school info</a></div>
+              </div>
+            </div>
+
+            <div class="contact-form-card">
+              <div class="contact-form-header">
+                <span>Pathway interest form</span>
+                <span><span class="badge-dot"></span> openings limited per grade</span>
+              </div>
+
+              <form id="interest-form">
+                <div class="form-grid">
+                  <div>
+                    <label for="name">Student name</label>
+                    <input id="name" name="name" type="text" placeholder="First &amp; last name" required />
+                  </div>
+
+                  <div>
+                    <label for="grade">Current grade level</label>
+                    <select id="grade" name="grade" required>
+                      <option value="">Select grade</option>
+                      <option>8th (incoming)</option>
+                      <option>9th</option>
+                      <option>10th</option>
+                      <option>11th</option>
+                      <option>12th</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="email">Parent / guardian email</label>
+                    <input id="email" name="email" type="email" placeholder="name@example.com" required />
+                  </div>
+
+                  <div>
+                    <label for="focus">What excites you most?</label>
+                    <select id="focus" name="focus">
+                      <option value="">Choose an area</option>
+                      <option>Game art &amp; visual design</option>
+                      <option>Programming &amp; systems</option>
+                      <option>Storytelling &amp; narrative</option>
+                      <option>All of the above</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="message">Tell us about your interests</label>
+                    <textarea id="message" name="message" placeholder="What kinds of games or creative projects do you enjoy?"></textarea>
+                  </div>
+                </div>
+
+                <div class="contact-submit-row">
+                  <button class="btn-primary" type="submit">
+                    <span>Submit interest</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M3 10.5L16.2 4.2c.3-.1.6.1.6.5L13 17c-.1.4-.6.5-.9.2L9.1 13l4-5-5 4-3.9-3.1c-.4-.3-.3-.9.1-1.1z" />
+                    </svg>
+                  </button>
+                  <div class="contact-hint">
+                    This form demo only stores data in your browser for now.  
+                    For a live site, connect it to your school’s preferred form system.
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <span>2025 · Designed for <strong>Schurr Spartans</strong> · PVP Pathway</span>
+            <span class="back-to-top" id="back-to-top">Back to top ↑</span>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const targetId = anchor.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Back to top
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('is-open');
+    });
+
+    // Close nav on link click (mobile)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Demo form handler (prevents page reload)
+    document.getElementById('interest-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value.trim() || "Future Spartan";
+
+      alert(
+        `Thanks, ${name}!\n\nYour interest in the PVP Pathway has been recorded locally.\nWire this form up to your school’s system to receive real submissions.`
+      );
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
